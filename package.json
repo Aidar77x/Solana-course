@@ -1,0 +1,43 @@
+{
+  "name": "solana-liquidity-vault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Курсовой проект: DeFi Liquidity Vault на Solana (Anchor) + стратегия на Raydium CLMM",
+  "license": "MIT",
+  "scripts": {
+    "lint": "prettier */*.js \"*/**/*{.js,.ts}\" --check",
+    "lint:fix": "prettier */*.js \"*/**/*{.js,.ts}\" -w",
+    "typecheck": "tsc --noEmit -p tsconfig.scripts.json",
+    "w11:tokens": "ts-node scripts/w11-create-tokens.ts",
+    "w08:init": "ts-node scripts/w08-init-vault.ts",
+    "w09:deposit": "ts-node scripts/w09-deposit.ts",
+    "w10:withdraw": "ts-node scripts/w10-withdraw.ts",
+    "w11:pool": "ts-node scripts/w11-create-clmm-pool.ts",
+    "w12:swap": "ts-node scripts/w12-swap.ts",
+    "w13:open": "ts-node scripts/w13-open-position.ts",
+    "w13:collect": "ts-node scripts/w13-collect-fees.ts",
+    "w13:close": "ts-node scripts/w13-close-position.ts",
+    "w13:rebalance": "ts-node scripts/w13-rebalance.ts",
+    "status": "ts-node scripts/status.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@raydium-io/raydium-sdk-v2": "^0.2.87-alpha",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5",
+    "decimal.js": "^10.6.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.2.0",
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "prettier": "^3.10.1",
+    "ts-mocha": "^11.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
